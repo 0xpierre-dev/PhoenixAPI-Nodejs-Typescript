@@ -1,19 +1,61 @@
 {
   "name": "nostale-phoenixbot-nodejs-typescript",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.ts",
-  "scripts": {
-    "start": "ts-node-esm index.ts"
-  },
+  "version": "2.0.0",
+  "description": "Typed, zero-dependency Node.js client for the PhoenixBot API (v2).",
+  "keywords": [
+    "phoenixbot",
+    "phoenix",
+    "nostale",
+    "bot",
+    "api",
+    "client",
+    "typescript"
+  ],
   "author": "0xPierre",
   "license": "ISC",
-  "dependencies": {
-    "net": "^1.0.2"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xpierre-dev/PhoenixAPI-Nodejs-Typescript.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "prepublishOnly": "npm run clean && npm run check && npm run build",
+    "example:hello": "node examples/hello-world.ts",
+    "example:packetlogger": "node examples/packet-logger.ts",
+    "example:bots": "node examples/list-bots.ts"
   },
   "devDependencies": {
-    "@types/node": "^20.4.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^5.1.6"
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
   }
 }
