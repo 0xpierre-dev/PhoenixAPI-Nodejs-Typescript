@@ -247,15 +247,13 @@ describe("PhoenixClient", () => {
     await client.close(); // idempotent
   });
 
-  it("supports `await using`", async () => {
+  // The `await using` syntax itself needs Node >= 24; test the contract it relies on.
+  it("implements Symbol.asyncDispose (`await using`)", async () => {
     bot = await startFakeBot(() => ({}));
-    let inner: PhoenixClient;
-    {
-      await using scoped = await PhoenixClient.connect(bot.port);
-      inner = scoped;
-      assert.equal(inner.connected, true);
-    }
-    assert.equal(inner.connected, false);
+    const scoped = await PhoenixClient.connect(bot.port);
+    assert.equal(scoped.connected, true);
+    await scoped[Symbol.asyncDispose]();
+    assert.equal(scoped.connected, false);
   });
 
   it("fails to connect with PhoenixConnectionError when nothing listens", async () => {

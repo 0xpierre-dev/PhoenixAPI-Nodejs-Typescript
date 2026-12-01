@@ -17,7 +17,7 @@ A typed, zero-dependency Node.js client for the [PhoenixBot API](https://phoenix
 - **Packet streaming**: `for await (const packet of listener)` with adaptive polling and backpressure.
 - **Bot discovery**: find running bots and connect by character name (Windows).
 
-> Using the API requires a Phoenix Premium membership. The previous v1 API (`{"type": …}` messages) is deprecated and no longer supported by this library; the old v1 client remains available in the git history (commit `1b9f23f`).
+> Using the API requires a Phoenix Premium membership. The previous v1 API (`{"type": …}` messages) is deprecated and no longer supported by this library; the old v1 client remains available in the git history (commit `8e1247c`).
 
 ## Requirements
 
@@ -38,24 +38,28 @@ npm install
 import { PhoenixClient } from "nostale-phoenixbot-nodejs-typescript";
 
 // By port (shown in the bot window title)...
-await using client = await PhoenixClient.connect({ port: 11111 });
+const client = await PhoenixClient.connect({ port: 11111 });
 // ...or by character name (Windows):
-// await using client = await PhoenixClient.connectByName("MyCharacter");
+// const client = await PhoenixClient.connectByName("MyCharacter");
 
-const { player } = await client.player.getPlayerObjManager();
-console.log(`Hello ${player.name}`);
+try {
+  const { player } = await client.player.getPlayerObjManager();
+  console.log(`Hello ${player.name}`);
 
-const [monster] = await client.scene.getMonsters();
-const skill = await client.skills.findSkillFromVnum(240);
+  const [monster] = await client.scene.getMonsters();
+  const skill = await client.skills.findSkillFromVnum(240);
 
-if (monster) {
-  await client.player.target(monster);
-  await client.player.attack(monster, skill.id); // entities can be passed directly as targets
+  if (monster) {
+    await client.player.target(monster);
+    await client.player.attack(monster, skill.id); // entities can be passed directly as targets
+  }
+  await client.player.attack(null, skill.id); // `null` = no target (self buffs, AoE)
+} finally {
+  await client.close();
 }
-await client.player.attack(null, skill.id); // `null` = no target (self buffs, AoE)
 ```
 
-`await using` closes the connection automatically at the end of the scope. You can also call `await client.close()` yourself.
+On Node.js 24+, `await using client = await PhoenixClient.connect(...)` closes the connection automatically at the end of the scope (clients and packet listeners implement `Symbol.asyncDispose`).
 
 ## Services
 

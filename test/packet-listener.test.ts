@@ -99,7 +99,7 @@ describe("PacketListener", () => {
     bot = fake.bot;
     client = await PhoenixClient.connect(bot.port);
 
-    await using listener = await client.packets.listen({
+    const listener = await client.packets.listen({
       interval: 5,
       send: false,
       filter: (packet) => packet.header !== "mv",
@@ -147,7 +147,7 @@ describe("PacketListener", () => {
     bot = fake.bot;
     client = await PhoenixClient.connect(bot.port);
 
-    await using listener = await client.packets.listen({ interval: 5, highWaterMark: 4 });
+    const listener = await client.packets.listen({ interval: 5, highWaterMark: 4 });
     fake.emit("recv", ...Array.from({ length: 10 }, (_, i) => `p ${i}`));
 
     // Let the listener poll; it must stop polling once 4+ packets are buffered.

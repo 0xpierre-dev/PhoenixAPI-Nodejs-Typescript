@@ -30,7 +30,7 @@ export interface PhoenixClientEvents {
  * Client for one PhoenixBot instance.
  *
  * ```ts
- * await using client = await PhoenixClient.connect({ port: 11111 });
+ * const client = await PhoenixClient.connect({ port: 11111 });
  * const monsters = await client.scene.getMonsters();
  * await client.player.attack(monsters[0], skillId);
  * ```
