@@ -1,18 +1,32 @@
 {
+  // Development config: type-checks sources, tests and examples (no output).
+  // Sources use `.ts` import specifiers so they run directly on Node >= 22.18
+  // (native type stripping); `tsc -p tsconfig.build.json` rewrites them to `.js`.
   "compilerOptions": {
-    "composite": false,
-    "outDir": "./dist",
-    "resolveJsonModule": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "rootDir": ".",
-    "declaration": true,
-    "noImplicitAny": true,
-    "module": "commonjs",
-    "moduleResolution": "node",
-    "target": "es6",
+    "target": "es2023",
+    "lib": ["es2023", "esnext.disposable"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "types": ["node"],
-    "lib": ["es6"]
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "useUnknownInCatchVariables": true,
+
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true
   },
-  "exclude": ["node_modules", "dist"]
+  "include": ["src", "test", "examples"]
 }

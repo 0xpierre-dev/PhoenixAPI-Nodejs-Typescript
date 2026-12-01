@@ -1,38 +1,29 @@
-lib-cov
-*.seed
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Coverage
+coverage/
+
+# Logs
 *.log
-*.csv
-*.dat
-*.out
-*.pid
-*.gz
-*.swp
+npm-debug.log*
 
-pids
-logs
-results
-tmp
+# Local environment
+.env
+.env.*
 
-# Build
-public/css/main.css
-
-# Coverage reports
-coverage
-
-# Dependency directory
-node_modules
-bower_components
-
-# Editors
-.idea
+# Editors / OS
+.idea/
+.vscode/
 *.iml
-
-# OS metadata
+*.swp
 .DS_Store
 Thumbs.db
 
-# Ignore built ts files
-dist/**/*
-
-# ignore yarn.lock
+# Lockfiles of other package managers
 yarn.lock
+pnpm-lock.yaml
