@@ -1,4 +1,6 @@
-![PhoenixBot](https://storage.sell.app/store/4122/listings/QSXM6X4LWy6Ds7Mm1iu08v1qsfovPWeGAES63VuE.png)
+<p align="center">
+  <img src=".github/assets/phoenix-logo.png" alt="PhoenixBot" width="160">
+</p>
 
 <h3 align="center">PhoenixBot API — Node.js &amp; TypeScript client</h3>
 
